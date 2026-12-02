@@ -1,4 +1,4 @@
-
+import { initWorld } from "./game/world.js";
 const pages = {
     home: {
         title: "Welcome to MIRROR LAB",
@@ -153,12 +153,12 @@ function renderHome() {
                     </div>
 
                     <div class="world-preview">
-                        <div>
-                            <div class="big-icon">🏫</div>
-                            <h2>Welcome to MIRROR LAB</h2>
-                            <p>3D Laboratory World Coming Soon!</p>
-                        </div>
-                    </div>
+    <div id="world-canvas"></div>
+
+    <div class="preview-label">
+        MIRROR LAB 3D WORLD
+    </div>
+</div>
 
                 </div>
             </section>
@@ -235,5 +235,9 @@ app.innerHTML = `
     ${currentPage === "home" ? renderHome() : renderContentPage()}
     ${renderFooter()}
 `;
+if (currentPage === "home") {
+    initWorld();
+}
 
+console.log("MIRROR LAB berhasil dimuat!");
 console.log("MIRROR LAB berhasil dimuat!");
